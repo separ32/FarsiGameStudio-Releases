@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.21.3",
-  "updatedAt": "2026-12-21T10:40:00Z",
-  "notesFa": "ارتقای اسکیل عمومی مهندسی معکوس با قانون رد فایل‌های خالی/فرعی کم‌محتوا و اجبار به یافتن فایل دیالوگ و زیرنویس اصلی بازی.",
+  "registryVersion": "2026.12.21.4",
+  "updatedAt": "2026-12-21T13:05:00Z",
+  "notesFa": "ارتقای اسکیل‌های BlackSpace (اولویت 0.pamt به جای .paz)، منع حدس نام فایل اجرایی جعلی و راهنمای استفاده دقیق از متغیرهای $env:*_EXE.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
@@ -65,7 +65,7 @@
       "engines": ["psarc", "blackspace", "bethesda", "godot", "renpy", "frostbite", "anvil", "decima", "custom", "unknown"],
       "archiveExtensions": [".psarc", ".pamt", ".ba2", ".bsa", ".pck", ".rpa", ".forge", ".bin", ".dat", ".wad"],
       "priority": 80,
-      "instructions": "Use dedicated extractors first (extract_psarc_unpsarc, extract_blackspace_pamt). For proprietary .bin/.dat/.wad containers, inspect header/TOC offsets in Python, test zlib/zstd/lz4/Oodle chunk decompression, and export discovered key->text pairs as clean UTF-8 JSON or CSV into EXTRACT_DIR so rescan_game immediately recognizes them."
+      "instructions": "Use dedicated extractors first (extract_psarc_unpsarc for .psarc; extract_blackspace_pamt ONLY on 0.pamt master index tables, NEVER on raw .paz data blobs!). NEVER invent fake tool filenames or C:\\Tools paths — ALWAYS use the exact executables listed in AVAILABLE CLI TOOLS ($env:BLACKSPACE_EXE, $env:UNPSARC_EXE, $env:WOLVENKIT_EXE, $env:WITCHYBND_EXE, $env:REPAK_EXE). For proprietary .bin/.dat/.wad containers, inspect header/TOC offsets in Python using os.environ['GAME_DIR'], test zlib/zstd/lz4/Oodle chunk decompression, and export discovered key->text pairs as clean UTF-8 JSON or CSV into EXTRACT_DIR so rescan_game immediately recognizes them."
     }
   ],
   "offlineModels": [
