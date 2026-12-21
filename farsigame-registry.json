@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.21.2",
-  "updatedAt": "2026-12-21T08:30:00Z",
-  "notesFa": "افزودن مدل تخصصی کدنویسی Qwen3-Coder 30B-A3B Instruct به ایجنت بازگشایی و به‌روزرسانی اسکیل‌های مهندسی معکوس.",
+  "registryVersion": "2026.12.21.3",
+  "updatedAt": "2026-12-21T10:40:00Z",
+  "notesFa": "ارتقای اسکیل عمومی مهندسی معکوس با قانون رد فایل‌های خالی/فرعی کم‌محتوا و اجبار به یافتن فایل دیالوگ و زیرنویس اصلی بازی.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
       "title": "Universal Binary Forensics & Entropy Triage",
       "engines": ["*"],
       "priority": 100,
-      "instructions": "Start by checking sibling DLLs (oo2core_*.dll, zstd, lz4) and archive headers/footers via inspect_binary. Entropy <5.5 = plaintext/UTF-16/XOR; 6.0-7.7 = zlib/gzip/zstd/lz4/Oodle; >=7.85 = encrypted or packed container. Never repeat failed hypotheses; write reusable Python probes in SANDBOX_DIR and output unlocked localization files directly to EXTRACT_DIR, then verify with rescan_game."
+      "instructions": "Start by checking sibling DLLs (oo2core_*.dll, zstd, lz4) and archive headers/footers via inspect_binary. Entropy <5.5 = plaintext/UTF-16/XOR; 6.0-7.7 = zlib/gzip/zstd/lz4/Oodle; >=7.85 = encrypted or packed container. Never stop on empty files, 3-line launcher/crash-reporter/telemetry stubs, or non-dialogue configs — rescan_game enforces real dialogue/sentence thresholds and rejects false positives. Never repeat failed hypotheses or user-rejected files; write reusable Python probes in SANDBOX_DIR and output real main localization/dialogue files to EXTRACT_DIR, then verify with rescan_game."
     },
     {
       "id": "ue-custom-pak-iostore",
