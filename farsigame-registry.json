@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.21.6",
-  "updatedAt": "2026-12-21T17:15:00Z",
-  "notesFa": "ارتقای رمزگشای بومی BlackSpace با تست هر ۳ حالت کلید ChaCha20 و گزارش خطای کامل، باز کردن دسترسی‌های خواندنی ایجنت با راهنمای مسیر GAME_DIR، اتواسکرول لاگ زنده و مانیتور VRAM + درصد رم.",
+  "registryVersion": "2026.12.21.7",
+  "updatedAt": "2026-12-21T17:25:00Z",
+  "notesFa": "پشتیبانی کامل رجیستری آنلاین از مدل‌های ترجمه، مدل‌های ایجنت (Qwen3-Coder-Next 80B / GLM-4.7-Flash / Devstral 2) و لینک دانلود رانتایم‌ها بدون نیاز به آپدیت برنامه.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
@@ -90,7 +90,7 @@
     {
       "id": "glm-4.7-flash-30b-a3b",
       "name": "GLM-4.7-Flash 30B-A3B Thinking (استدلال چندمرحله‌ای ایجنتیک — MoE)",
-      "family": "generic-chat",
+      "family": "qwen3",
       "role": "unlock-agent",
       "uncensored": false,
       "hfRepo": "unsloth/GLM-4.7-Flash-GGUF",
@@ -108,7 +108,7 @@
     {
       "id": "devstral-small-2-24b",
       "name": "Devstral-Small-2 24B Instruct (متخصص اجرای دقیق ابزار و CLI)",
-      "family": "generic-chat",
+      "family": "qwen3",
       "role": "unlock-agent",
       "uncensored": false,
       "hfRepo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
@@ -142,7 +142,31 @@
       "descriptionFa": "مدل تخصصی کدنویسی Qwen3-Coder (معماری MoE با ۳B فعال): فوق‌العاده قوی در نوشتن اسکریپت‌های پایتون آنپک، تحلیل ساختار باینری و فراخوانی دقیق ابزارهای CLI."
     }
   ],
-  "runtimeOverrides": {},
+  "disabledModelIds": [],
+  "runtimeOverrides": {
+    "llamaCpp": {
+      "version": "b13549",
+      "vulkanUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13549/llama-b13549-bin-win-vulkan-x64.zip",
+      "cpuUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13549/llama-b13549-bin-win-cpu-x64.zip"
+    },
+    "tools": {
+      "witchyBnd": {
+        "version": "v3.0.0.1",
+        "downloadPageUrl": "https://github.com/ividyon/WitchyBND/releases",
+        "directDownloadUrl": "https://github.com/ividyon/WitchyBND/releases/download/v3.0.0.1/WitchyBND-v3.0.0.1-win-x64.zip"
+      },
+      "wolvenKit": {
+        "version": "9.1.1",
+        "downloadPageUrl": "https://github.com/WolvenKit/WolvenKit/releases",
+        "directDownloadUrl": "https://github.com/WolvenKit/WolvenKit/releases/download/9.1.1/WolvenKit.Console-9.1.1.zip"
+      },
+      "unPsarc": {
+        "version": "v2.7",
+        "downloadPageUrl": "https://github.com/rm-NoobInCoding/UnPSARC/releases",
+        "directDownloadUrl": "https://github.com/rm-NoobInCoding/UnPSARC/releases/download/v2.7/UnPSARC_v2.7.zip"
+      }
+    }
+  },
   "controlledInternetReadDomains": [],
   "controlledInternetDownloadDomains": [],
   "commonUiGlossary": {
