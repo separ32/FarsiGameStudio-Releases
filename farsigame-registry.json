@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.21.5",
-  "updatedAt": "2026-12-21T16:40:00Z",
-  "notesFa": "پشتیبانی کامل بومی BlackSpace Engine (meta/0.papgt + اسکن همه گروه‌های 00XX/0.pamt + کلید ChaCha20 اختصاصی هر گروه از header.encryptInfo + پارسر .paloc) و تشخیص خطاهای exit-0 ابزارهای CLI.",
+  "registryVersion": "2026.12.21.6",
+  "updatedAt": "2026-12-21T17:15:00Z",
+  "notesFa": "ارتقای رمزگشای بومی BlackSpace با تست هر ۳ حالت کلید ChaCha20 و گزارش خطای کامل، باز کردن دسترسی‌های خواندنی ایجنت با راهنمای مسیر GAME_DIR، اتواسکرول لاگ زنده و مانیتور VRAM + درصد رم.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
@@ -65,10 +65,64 @@
       "engines": ["psarc", "blackspace", "bethesda", "godot", "renpy", "frostbite", "anvil", "decima", "custom", "unknown"],
       "archiveExtensions": [".psarc", ".pamt", ".ba2", ".bsa", ".pck", ".rpa", ".forge", ".bin", ".dat", ".wad"],
       "priority": 80,
-      "instructions": "Use dedicated extractors first (extract_psarc_unpsarc for .psarc; extract_blackspace_pamt on ANY 0.pamt — it natively reads meta/0.papgt, scans ALL 00XX/0.pamt groups with per-group ChaCha20 encryptInfo, and extracts all .paloc localization files automatically!). NEVER pass raw .paz blobs to CLI tools and NEVER invent fake tool filenames or C:\\Tools paths — ALWAYS use the exact executables listed in AVAILABLE CLI TOOLS ($env:BLACKSPACE_EXE, $env:UNPSARC_EXE, $env:WOLVENKIT_EXE, $env:WITCHYBND_EXE, $env:REPAK_EXE). For proprietary .bin/.dat/.wad containers, inspect header/TOC offsets in Python using os.environ['GAME_DIR'], test zlib/zstd/lz4/Oodle chunk decompression, and export discovered key->text pairs as clean UTF-8 JSON or CSV into EXTRACT_DIR so rescan_game immediately recognizes them."
+      "instructions": "Use dedicated extractors first (extract_psarc_unpsarc for .psarc; extract_blackspace_pamt on ANY 0.pamt — it natively reads meta/0.papgt, scans ALL 00XX/0.pamt groups with all ChaCha20 key variants, and extracts all .paloc localization files automatically!). When running CLI tools via run_shell_command, REMEMBER cwd is SANDBOX_DIR (NOT GAME_DIR!), so ALWAYS reference game files via \"$env:GAME_DIR\\<relPath>\" and write output to \"$env:EXTRACT_DIR\". NEVER pass raw .paz blobs to CLI tools and NEVER invent fake tool filenames — ALWAYS use the exact executables listed in AVAILABLE CLI TOOLS ($env:BLACKSPACE_EXE, $env:UNPSARC_EXE, $env:WOLVENKIT_EXE, $env:WITCHYBND_EXE, $env:REPAK_EXE). For proprietary containers, inspect header/TOC offsets in Python using os.environ['GAME_DIR'] and export discovered key->text pairs as UTF-8 JSON/CSV into EXTRACT_DIR, then call rescan_game."
     }
   ],
   "offlineModels": [
+    {
+      "id": "qwen3-coder-next-80b-a3b",
+      "name": "Qwen3-Coder-Next 80B-A3B (غول مهندسی معکوس و ایجنت ترمینال — MoE ۳B فعال)",
+      "family": "qwen3",
+      "role": "unlock-agent",
+      "uncensored": false,
+      "hfRepo": "unsloth/Qwen3-Coder-Next-GGUF",
+      "fileName": "Qwen3-Coder-Next-UD-IQ4_XS.gguf",
+      "downloadUrl": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF/resolve/main/Qwen3-Coder-Next-UD-IQ4_XS.gguf",
+      "sizeBytes": 38429272064,
+      "sizeLabelFa": "۳۵.۸ گیگابایت",
+      "minRamGb": 48,
+      "idealVramGb": 24,
+      "qualityStars": 5,
+      "speedLabelFa": "پرچمدار ۸۰B MoE (فقط ۳B فعال — ایده‌آل برای رم ۶۴GB)",
+      "badgeFa": "برترین کدینگ ۲۰۲۶ • 80B-A3B",
+      "descriptionFa": "نسل جدید و بسیار باهوش‌تر از Qwen3-Coder 30B با ۸۰ میلیارد پارامتر (MoE فقط ۳B فعال): استدلال باینری، تحلیل ساختار و ابزارزنی بدون لوپ تکراری."
+    },
+    {
+      "id": "glm-4.7-flash-30b-a3b",
+      "name": "GLM-4.7-Flash 30B-A3B Thinking (استدلال چندمرحله‌ای ایجنتیک — MoE)",
+      "family": "generic-chat",
+      "role": "unlock-agent",
+      "uncensored": false,
+      "hfRepo": "unsloth/GLM-4.7-Flash-GGUF",
+      "fileName": "GLM-4.7-Flash-Q4_K_M.gguf",
+      "downloadUrl": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q4_K_M.gguf",
+      "sizeBytes": 18312339808,
+      "sizeLabelFa": "۱۷.۱ گیگابایت",
+      "minRamGb": 24,
+      "idealVramGb": 20,
+      "qualityStars": 5,
+      "speedLabelFa": "فوق‌سریع MoE با تفکر بین‌ابزاری (کامل روی GPU 20GB+)",
+      "badgeFa": "تفکر بین‌ابزاری • GLM-4.7",
+      "descriptionFa": "مجهز به تفکر بین‌ابزاری (Interleaved Thinking)؛ قبل از هر دستور CLI/Python دقیق خطاها را تحلیل می‌کند و خیلی کمتر در لوپ تکراری می‌افتد."
+    },
+    {
+      "id": "devstral-small-2-24b",
+      "name": "Devstral-Small-2 24B Instruct (متخصص اجرای دقیق ابزار و CLI)",
+      "family": "generic-chat",
+      "role": "unlock-agent",
+      "uncensored": false,
+      "hfRepo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+      "fileName": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+      "downloadUrl": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+      "sizeBytes": 14334446752,
+      "sizeLabelFa": "۱۳.۴ گیگابایت",
+      "minRamGb": 24,
+      "idealVramGb": 16,
+      "qualityStars": 5,
+      "speedLabelFa": "سریع ۲۴B متراکم (کامل روی GPU 16GB–24GB)",
+      "badgeFa": "دقت ابزارزنی • Devstral 2",
+      "descriptionFa": "مدل اختصاصی Mistral برای ایجنت‌های نرم‌افزاری و کار با ترمینال؛ پایبندی بسیار دقیق به ساختار JSON ابزارها و خواندن دقیق خروجی خطا."
+    },
     {
       "id": "qwen3-coder-30b-a3b",
       "name": "Qwen3-Coder 30B-A3B Instruct (تخصصی کدنویسی پایتون و مهندسی معکوس)",
