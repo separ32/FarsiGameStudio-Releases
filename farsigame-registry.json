@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.21.7",
-  "updatedAt": "2026-12-21T17:25:00Z",
-  "notesFa": "پشتیبانی کامل رجیستری آنلاین از مدل‌های ترجمه، مدل‌های ایجنت (Qwen3-Coder-Next 80B / GLM-4.7-Flash / Devstral 2) و لینک دانلود رانتایم‌ها بدون نیاز به آپدیت برنامه.",
+  "registryVersion": "2026.12.22.1",
+  "updatedAt": "2026-12-22T07:55:00Z",
+  "notesFa": "رتبه‌بندی واقعی مدل‌های ایجنت بر اساس بنچمارک SWE-bench Verified دسامبر ۲۰۲۶ (Qwen3-Coder-Next 80B-A3B [70.6%]، Devstral-Small-2 24B [68.0%]، نسخه آنسانسور Qwen3-Coder-Next، Qwen3-Coder 30B و GLM-4.7-Flash [59.2%]) + تحقیق خودکار آنلاین فاز صفر و تشخیص محتوامحور.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
-      "title": "Universal Binary Forensics & Entropy Triage",
+      "title": "Universal Binary Forensics, Online Pre-Research & Content-First Heuristics",
       "engines": ["*"],
       "priority": 100,
-      "instructions": "Start by checking sibling DLLs (oo2core_*.dll, zstd, lz4) and archive headers/footers via inspect_binary. Entropy <5.5 = plaintext/UTF-16/XOR; 6.0-7.7 = zlib/gzip/zstd/lz4/Oodle; >=7.85 = encrypted or packed container. Never stop on empty files, 3-line launcher/crash-reporter/telemetry stubs, or non-dialogue configs — rescan_game enforces real dialogue/sentence thresholds and rejects false positives. Never repeat failed hypotheses or user-rejected files; write reusable Python probes in SANDBOX_DIR and output real main localization/dialogue files to EXTRACT_DIR, then verify with rescan_game."
+      "instructions": "When Controlled Internet is enabled, ALWAYS leverage the Phase 0 Online Research Briefing (ResHax/GitHub/PCGamingWiki/RE StackExchange) to jump straight to documented archive paths, tools, and keys instead of blind scanning. NEVER judge files by extension alone: opaque extensions (.bin, .dat, .stbl, .paloc, .fmg, .loc, .uexp, .pack) often hold the real localization while noisy .xml/.json/.txt configs may be physics/shaders/telemetry. Check sibling DLLs (oo2core_*.dll, zstd, lz4) and archive headers/footers via inspect_binary. Entropy <5.5 = plaintext/UTF-16/XOR; 6.0-7.7 = zlib/gzip/zstd/lz4/Oodle; >=7.85 = encrypted or packed container. Never stop on empty files, 3-line launcher/crash-reporter stubs, or non-dialogue configs — rescan_game enforces real multi-language dialogue thresholds. Never repeat failed hypotheses; write reusable Python probes in SANDBOX_DIR, export real localization files to EXTRACT_DIR, and verify with rescan_game."
     },
     {
       "id": "ue-custom-pak-iostore",
@@ -71,7 +71,7 @@
   "offlineModels": [
     {
       "id": "qwen3-coder-next-80b-a3b",
-      "name": "Qwen3-Coder-Next 80B-A3B (غول مهندسی معکوس و ایجنت ترمینال — MoE ۳B فعال)",
+      "name": "Qwen3-Coder-Next 80B-A3B (رتبه ۱ کدینگ و مهندسی معکوس — SWE-bench 70.6%)",
       "family": "qwen3",
       "role": "unlock-agent",
       "uncensored": false,
@@ -83,31 +83,13 @@
       "minRamGb": 48,
       "idealVramGb": 24,
       "qualityStars": 5,
-      "speedLabelFa": "پرچمدار ۸۰B MoE (فقط ۳B فعال — ایده‌آل برای رم ۶۴GB)",
-      "badgeFa": "برترین کدینگ ۲۰۲۶ • 80B-A3B",
-      "descriptionFa": "نسل جدید و بسیار باهوش‌تر از Qwen3-Coder 30B با ۸۰ میلیارد پارامتر (MoE فقط ۳B فعال): استدلال باینری، تحلیل ساختار و ابزارزنی بدون لوپ تکراری."
-    },
-    {
-      "id": "glm-4.7-flash-30b-a3b",
-      "name": "GLM-4.7-Flash 30B-A3B Thinking (استدلال چندمرحله‌ای ایجنتیک — MoE)",
-      "family": "qwen3",
-      "role": "unlock-agent",
-      "uncensored": false,
-      "hfRepo": "unsloth/GLM-4.7-Flash-GGUF",
-      "fileName": "GLM-4.7-Flash-Q4_K_M.gguf",
-      "downloadUrl": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q4_K_M.gguf",
-      "sizeBytes": 18312339808,
-      "sizeLabelFa": "۱۷.۱ گیگابایت",
-      "minRamGb": 24,
-      "idealVramGb": 20,
-      "qualityStars": 5,
-      "speedLabelFa": "فوق‌سریع MoE با تفکر بین‌ابزاری (کامل روی GPU 20GB+)",
-      "badgeFa": "تفکر بین‌ابزاری • GLM-4.7",
-      "descriptionFa": "مجهز به تفکر بین‌ابزاری (Interleaved Thinking)؛ قبل از هر دستور CLI/Python دقیق خطاها را تحلیل می‌کند و خیلی کمتر در لوپ تکراری می‌افتد."
+      "speedLabelFa": "رتبه ۱ واقعی • ۸۰B MoE (فقط ۳B فعال — عالی برای رم ۶۴GB)",
+      "badgeFa": "پیشنهاد اول • SWE 70.6%",
+      "descriptionFa": "قوی‌ترین مدل لوکال کدینگ و مهندسی معکوس ۲۰۲۶ (امتیاز ۷۰.۶٪ در SWE-bench Verified؛ بیش از ۱۱ امتیاز بالاتر از GLM-4.7-Flash): فوق‌العاده دقیق در نوشتن پارسرهای پایتون باینری، تحلیل خطا و عدم افتادن در لوپ تکراری."
     },
     {
       "id": "devstral-small-2-24b",
-      "name": "Devstral-Small-2 24B Instruct (متخصص اجرای دقیق ابزار و CLI)",
+      "name": "Devstral-Small-2 24B Instruct (رتبه ۱ روی کارت گرافیک — SWE-bench 68.0%)",
       "family": "qwen3",
       "role": "unlock-agent",
       "uncensored": false,
@@ -116,16 +98,34 @@
       "downloadUrl": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/resolve/main/Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
       "sizeBytes": 14334446752,
       "sizeLabelFa": "۱۳.۴ گیگابایت",
-      "minRamGb": 24,
+      "minRamGb": 20,
       "idealVramGb": 16,
       "qualityStars": 5,
-      "speedLabelFa": "سریع ۲۴B متراکم (کامل روی GPU 16GB–24GB)",
-      "badgeFa": "دقت ابزارزنی • Devstral 2",
-      "descriptionFa": "مدل اختصاصی Mistral برای ایجنت‌های نرم‌افزاری و کار با ترمینال؛ پایبندی بسیار دقیق به ساختار JSON ابزارها و خواندن دقیق خروجی خطا."
+      "speedLabelFa": "فوق‌سریع ۱۰۰٪ روی GPU 16-24GB • پایدارترین ابزارزنی",
+      "badgeFa": "بهترین تک‌GPU • SWE 68.0%",
+      "descriptionFa": "مدل اختصاصی Mistral برای ایجنت‌های نرم‌افزاری (امتیاز ۶۸.۰٪ SWE-bench Verified — حدود ۹ امتیاز بالاتر از GLM-4.7-Flash!): کامل داخل کارت گرافیک ۱۶ تا ۲۴ گیگ جا می‌شود، بسیار سریع است و ساختار JSON ابزارها را بدون خطا اجرا می‌کند."
+    },
+    {
+      "id": "qwen3-coder-next-80b-uncensored",
+      "name": "Qwen3-Coder-Next 80B-A3B Uncensored Heretic (۸۰B آنسانسور — ۸۷۹K دانلود)",
+      "family": "qwen3",
+      "role": "unlock-agent",
+      "uncensored": true,
+      "hfRepo": "llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF",
+      "fileName": "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf",
+      "downloadUrl": "https://huggingface.co/llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF/resolve/main/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf",
+      "sizeBytes": 49766976928,
+      "sizeLabelFa": "۴۶.۴ گیگابایت",
+      "minRamGb": 60,
+      "idealVramGb": 24,
+      "qualityStars": 5,
+      "speedLabelFa": "۸۰B MoE آنسانسور (۳B فعال — مناسب رم ۶۴GB+)",
+      "badgeFa": "آنسانسور ۸۰B • Heretic",
+      "descriptionFa": "نسخه آنسانسور محبوب (بیش از ۸۷۹ هزار دانلود) از پرچم‌دار Qwen3-Coder-Next 80B-A3B با کیفیت Q4_K_M؛ بدون هیچ محدودیت یا خودداری در تحلیل فایل‌های رمزنگاری‌شده و مهندسی معکوس."
     },
     {
       "id": "qwen3-coder-30b-a3b",
-      "name": "Qwen3-Coder 30B-A3B Instruct (تخصصی کدنویسی پایتون و مهندسی معکوس)",
+      "name": "Qwen3-Coder 30B-A3B Instruct (کودِر MoE سبک‌تر — ۱.۴M دانلود)",
       "family": "qwen3",
       "role": "unlock-agent",
       "uncensored": false,
@@ -136,10 +136,28 @@
       "sizeLabelFa": "۱۷.۳ گیگابایت",
       "minRamGb": 24,
       "idealVramGb": 20,
-      "qualityStars": 5,
+      "qualityStars": 4,
       "speedLabelFa": "فوق‌سریع MoE کدنویسی (۳B فعال — کامل روی GPU 20GB+)",
-      "badgeFa": "کودِر تخصصی • 30B-A3B",
-      "descriptionFa": "مدل تخصصی کدنویسی Qwen3-Coder (معماری MoE با ۳B فعال): فوق‌العاده قوی در نوشتن اسکریپت‌های پایتون آنپک، تحلیل ساختار باینری و فراخوانی دقیق ابزارهای CLI."
+      "badgeFa": "کودِر MoE • 30B-A3B",
+      "descriptionFa": "مدل تخصصی کدنویسی Qwen3-Coder (معماری MoE با ۳B فعال): برای سیستم‌های ۲۴ تا ۳۲ گیگ رم مناسب است؛ اگر رم ۶۴ گیگ دارید Qwen3-Coder-Next و اگر GPU 16-24GB دارید Devstral-Small-2 بسیار دقیق‌ترند."
+    },
+    {
+      "id": "glm-4.7-flash-30b-a3b",
+      "name": "GLM-4.7-Flash 30B-A3B Thinking (سریع عمومی — SWE-bench 59.2%)",
+      "family": "qwen3",
+      "role": "unlock-agent",
+      "uncensored": false,
+      "hfRepo": "unsloth/GLM-4.7-Flash-GGUF",
+      "fileName": "GLM-4.7-Flash-Q4_K_M.gguf",
+      "downloadUrl": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF/resolve/main/GLM-4.7-Flash-Q4_K_M.gguf",
+      "sizeBytes": 18312339808,
+      "sizeLabelFa": "۱۷.۱ گیگابایت",
+      "minRamGb": 24,
+      "idealVramGb": 20,
+      "qualityStars": 4,
+      "speedLabelFa": "سریع MoE عمومی (ضعیف‌تر از Qwen3-Coder-Next و Devstral در RE)",
+      "badgeFa": "عمومی سریع • SWE 59.2%",
+      "descriptionFa": "مدل سریع MoE با تفکر بین‌ابزاری (امتیاز ۵۹.۲٪ در SWE-bench Verified)؛ برای کارهای عمومی سریع است اما در مهندسی معکوس باینری و پارسرهای پایتون دقت کمتری نسبت به Qwen3-Coder-Next و Devstral-Small-2 دارد."
     }
   ],
   "disabledModelIds": [],
