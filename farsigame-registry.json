@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.22.1",
-  "updatedAt": "2026-12-22T07:55:00Z",
-  "notesFa": "رتبه‌بندی واقعی مدل‌های ایجنت بر اساس بنچمارک SWE-bench Verified دسامبر ۲۰۲۶ (Qwen3-Coder-Next 80B-A3B [70.6%]، Devstral-Small-2 24B [68.0%]، نسخه آنسانسور Qwen3-Coder-Next، Qwen3-Coder 30B و GLM-4.7-Flash [59.2%]) + تحقیق خودکار آنلاین فاز صفر و تشخیص محتوامحور.",
+  "registryVersion": "2026.12.22.2",
+  "updatedAt": "2026-12-22T08:25:00Z",
+  "notesFa": "اجرای مستقیم ایجنت در پوشه بازی بدون برش سندباکس + ابزار inspect_github_repo + کشف و تأیید زنده کلیدهای AES از کانفیگ مخازن گیتهاب + تقسیم هوشمند MoE (--cpu-moe) برای کارت‌های گرافیک ۱۶ تا ۲۴ گیگ.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
-      "title": "Universal Binary Forensics, Online Pre-Research & Content-First Heuristics",
+      "title": "Universal Binary Forensics, Online Pre-Research & Direct Game Workspace",
       "engines": ["*"],
       "priority": 100,
-      "instructions": "When Controlled Internet is enabled, ALWAYS leverage the Phase 0 Online Research Briefing (ResHax/GitHub/PCGamingWiki/RE StackExchange) to jump straight to documented archive paths, tools, and keys instead of blind scanning. NEVER judge files by extension alone: opaque extensions (.bin, .dat, .stbl, .paloc, .fmg, .loc, .uexp, .pack) often hold the real localization while noisy .xml/.json/.txt configs may be physics/shaders/telemetry. Check sibling DLLs (oo2core_*.dll, zstd, lz4) and archive headers/footers via inspect_binary. Entropy <5.5 = plaintext/UTF-16/XOR; 6.0-7.7 = zlib/gzip/zstd/lz4/Oodle; >=7.85 = encrypted or packed container. Never stop on empty files, 3-line launcher/crash-reporter stubs, or non-dialogue configs — rescan_game enforces real multi-language dialogue thresholds. Never repeat failed hypotheses; write reusable Python probes in SANDBOX_DIR, export real localization files to EXTRACT_DIR, and verify with rescan_game."
+      "instructions": "Your shell/Python cwd is DIRECTLY inside GAME_DIR (never copy/slice multi-GB archives into .head.bin!). When Controlled Internet is ON, ALWAYS read the Phase 0 Briefing first and call inspect_github_repo on relevant non-spam localization/unpacking repos to inspect config/*.yaml, config/*.json, docs/*.md, and AES-256 keys directly. NEVER judge files by extension alone: opaque extensions (.bin, .dat, .stbl, .paloc, .fmg, .uasset, .uexp, .pack) often hold the real localization while noisy .xml/.json configs may be physics/shaders. Never run WolvenKit on .pak or repak without -a on AES-encrypted .pak. Export real multi-language localization files to EXTRACT_DIR, then verify with rescan_game."
     },
     {
       "id": "ue-custom-pak-iostore",
