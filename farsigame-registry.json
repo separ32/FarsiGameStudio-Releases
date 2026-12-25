@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026.12.22.2",
-  "updatedAt": "2026-12-22T08:25:00Z",
-  "notesFa": "اجرای مستقیم ایجنت در پوشه بازی بدون برش سندباکس + ابزار inspect_github_repo + کشف و تأیید زنده کلیدهای AES از کانفیگ مخازن گیتهاب + تقسیم هوشمند MoE (--cpu-moe) برای کارت‌های گرافیک ۱۶ تا ۲۴ گیگ.",
+  "registryVersion": "2026.12.25.1",
+  "updatedAt": "2026-12-25T11:05:00Z",
+  "notesFa": "ارتقای موتور داخلی به llama.cpp b13710 با پشتیبانی بومی NVIDIA CUDA 12.4، قابلیت هوشمند --moe-cache-fit برای حداکثر سرعت توکن مدل‌های MoE و کوانتایز Q8_0 برای KV Cache.",
   "unlockAgentSkills": [
     {
       "id": "universal-re-forensics",
@@ -163,9 +163,11 @@
   "disabledModelIds": [],
   "runtimeOverrides": {
     "llamaCpp": {
-      "version": "b13549",
-      "vulkanUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13549/llama-b13549-bin-win-vulkan-x64.zip",
-      "cpuUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13549/llama-b13549-bin-win-cpu-x64.zip"
+      "version": "b13710",
+      "cudaUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-win-cuda-12.4-x64.zip",
+      "cudartUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13710/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "vulkanUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-win-vulkan-x64.zip",
+      "cpuUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-win-cpu-x64.zip"
     },
     "tools": {
       "witchyBnd": {
